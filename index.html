@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pondok Pesantren Mafatihul Khair</title>
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Font Inter & Amiri untuk sentuhan kaligrafi yang bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldMain: '#047857',
+            goldAccent: '#d97706',
+            goldLight: '#fef3c7',
+            sandBg: '#fafaf9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Pola geometris halus untuk latar belakang bernuansa islami */
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(217, 119, 6, 0.14) 1px, #064e3b 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-sandBg text-stone-800 antialiased selection:bg-emerald-700 selection:text-white">
+  <!-- Nomor WhatsApp tujuan terpusat -->
+  <!-- 085122728788 -> format internasional 6285122728788 -->
+
+  <!-- Navigasi Utama -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amber-400 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition">
+          م
+        </div>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-bold text-emeraldDeep">Mafatihul Khair</span>
+          <span class="block text-[11px] text-stone-500 font-medium">Pondok Pesantren</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="#profil" class="hover:text-emeraldMain transition">Profil</a>
+        <a href="#unggulan" class="hover:text-emeraldMain transition">Program Unggulan</a>
+        <a href="#donasi" class="hover:text-emeraldMain transition">Donasi</a>
+        <a href="#pendaftaran" class="hover:text-emeraldMain transition">Pendaftaran</a>
+      </nav>
+
+      <!-- Tombol CTA WA Desktop -->
+      <div class="hidden md:flex items-center gap-3">
+        <a
+          href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%20Ponpes%20Mafatihul%20Khair%2C%20saya%20ingin%20bertanya%20informasi%20pesantren."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white text-sm font-semibold transition shadow-sm"
+        >
+          Hubungi WA
+        </a>
+      </div>
+
+      <!-- Tombol Menu Mobile -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Buka Menu"
+        class="md:hidden p-2.5 rounded-xl border border-stone-200 text-stone-700 hover:bg-stone-100"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-2">
+      <a href="#profil" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-emerald-50 hover:text-emeraldDeep">Profil</a>
+      <a href="#unggulan" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-emerald-50 hover:text-emeraldDeep">Program Unggulan</a>
+      <a href="#donasi" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-emerald-50 hover:text-emeraldDeep">Donasi</a>
+      <a href="#pendaftaran" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-emerald-50 hover:text-emeraldDeep">Pendaftaran</a>
+      <a
+        href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%20Ponpes%20Mafatihul%20Khair%2C%20saya%20ingin%20bertanya%20informasi%20pesantren."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block text-center mt-2 px-4 py-3 rounded-xl bg-emeraldMain text-white text-sm font-semibold"
+      >
+        Chat WhatsApp (085122728788)
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="islamic-pattern text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium">
+            <span>Bismillahirrahmanirrahim</span>
+            <span>•</span>
+            <span>Pendidikan Qur'ani &amp; Fisik Tangguh</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Pondok Pesantren <span class="text-amber-300">Mafatihul Khair</span>
+          </h1>
+
+          <p class="text-emerald-50/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Membina generasi beradab melalui pendampingan intensif yang memadukan <strong>hafalan Al-Qur'an</strong>,
+            pengkajian <strong>kitab kuning</strong>, serta pembentukan mental dan fisik lewat <strong>beladiri boxing</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href="#pendaftaran"
+              class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm sm:text-base text-center transition shadow-lg shadow-amber-950/20"
+            >
+              Daftar Santri Baru
+            </a>
+            <a
+              href="#donasi"
+              class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base text-center transition"
+            >
+              Donasi Asrama &amp; Beasiswa
+            </a>
+          </div>
+        </div>
+
+        <!-- Kartu Statistik Inti -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Data Aktif Pesantren</p>
+                <p class="text-lg font-bold text-white mt-0.5">Pembinaan Intensif</p>
+              </div>
+              <span class="font-serif text-3xl text-amber-300">مفاتيح الخير</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-emeraldDeep/70 border border-white/10 rounded-2xl p-5">
+                <p class="text-3xl sm:text-4xl font-extrabold text-amber-300">15</p>
+                <p class="text-sm text-emerald-100 mt-1 font-medium">Santri Aktif</p>
+              </div>
+              <div class="bg-emeraldDeep/70 border border-white/10 rounded-2xl p-5">
+                <p class="text-3xl sm:text-4xl font-extrabold text-amber-300">3</p>
+                <p class="text-sm text-emerald-100 mt-1 font-medium">Pengajar Tetap</p>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+              Rasio pembinaan yang dekat memastikan setiap santri mendapatkan perhatian penuh dalam muroja'ah, pemahaman kitab, dan latihan fisik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Singkat -->
+  <section id="profil" class="py-16 sm:py-20 bg-white border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-emeraldMain">Profil Pesantren</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900">Kecil Jumlahnya, Kuat Kualitasnya</h2>
+        <p class="text-stone-600 text-base leading-relaxed">
+          Dengan <strong>15 santri aktif</strong> dan <strong>3 pengajar</strong>, Pondok Pesantren Mafatihul Khair menjaga suasana kekeluargaan, kedisiplinan ibadah, ketajaman nalar turats, serta ketangguhan raga yang terarah.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Unggulan -->
+  <section id="unggulan" class="py-16 sm:py-20 bg-sandBg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldMain">Kurikulum Inti</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900 mt-1">Program Unggulan</h2>
+        </div>
+        <p class="text-sm text-stone-600 max-w-md">
+          Tiga pilar utama pembentukan karakter santri Mafatihul Khair.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Hafalan Quran -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-sm hover:border-emeraldMain/50 transition flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emeraldDeep flex items-center justify-center font-serif text-2xl font-bold">
+              ق
+            </div>
+            <h3 class="text-xl font-bold text-stone-900">Hafalan Al-Qur'an</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Target ziyadah dan muroja'ah terukur dengan bimbingan talaqqi, perbaikan makhraj, serta menjaga kesinambungan hafalan setiap hari.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100">
+            <a
+              href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20tanya%20detail%20program%20Hafalan%20Al-Qur%27an%20di%20Mafatihul%20Khair."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-semibold text-emeraldMain hover:text-emeraldDeep inline-flex items-center gap-1"
+            >
+              Tanya via WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Kitab Kuning -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-sm hover:border-emeraldMain/50 transition flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center font-serif text-2xl font-bold">
+              ك
+            </div>
+            <h3 class="text-xl font-bold text-stone-900">Kitab Kuning</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Pembelajaran dasar hingga menengah nahwu-sharaf, fiqih, akhlak, dan ushul melalui metode sorogan serta diskusi berjamaah.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100">
+            <a
+              href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20tanya%20detail%20program%20Kitab%20Kuning%20di%20Mafatihul%20Khair."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-semibold text-emeraldMain hover:text-emeraldDeep inline-flex items-center gap-1"
+            >
+              Tanya via WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Beladiri Boxing -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-sm hover:border-emeraldMain/50 transition flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-900 flex items-center justify-center font-bold text-lg">
+              BX
+            </div>
+            <h3 class="text-xl font-bold text-stone-900">Beladiri Boxing</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Latihan teknik dasar tinju, stamina, refleks, dan sportivitas sebagai sarana membela diri serta menjaga kebugaran tubuh santri.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100">
+            <a
+              href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20tanya%20detail%20program%20Beladiri%20Boxing%20di%20Mafatihul%20Khair."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-semibold text-emeraldMain hover:text-emeraldDeep inline-flex items-center gap-1"
+            >
+              Tanya via WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabel Donasi Asrama & Beasiswa (Tanpa menampilkan total dana terkumpul) -->
+  <section id="donasi" class="py-16 sm:py-20 bg-white border-y border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Wakaf &amp; Kebaikan</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900">Tabel Donasi Asrama &amp; Beasiswa</h2>
+        <p class="text-sm sm:text-base text-stone-600">
+          Dukung kebutuhan asrama dan beasiswa santri mulai dari <strong>Rp50.000</strong>. Klik tombol pilih untuk konfirmasi langsung ke WhatsApp admin.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-emeraldDeep text-white text-sm">
+              <th class="py-4 px-5 font-semibold">Paket Donasi</th>
+              <th class="py-4 px-5 font-semibold">Peruntukan</th>
+              <th class="py-4 px-5 font-semibold">Nominal</th>
+              <th class="py-4 px-5 font-semibold text-right">Konfirmasi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-sm bg-white">
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Asrama A</td>
+              <td class="py-4 px-5 text-stone-600">Perlengkapan tidur, kebersihan &amp; perawatan asrama santri</td>
+              <td class="py-4 px-5 font-semibold text-emeraldDeep">Rp50.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20*Asrama%20A*%20sebesar%20*Rp50.000*%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition"
+                >
+                  Donasi via WA
+                </a>
+              </td>
+            </tr>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Beasiswa A</td>
+              <td class="py-4 px-5 text-stone-600">Bantuan kitab, mushaf hafalan &amp; kebutuhan belajar santri</td>
+              <td class="py-4 px-5 font-semibold text-emeraldDeep">Rp50.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20*Beasiswa%20A*%20sebesar%20*Rp50.000*%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition"
+                >
+                  Donasi via WA
+                </a>
+              </td>
+            </tr>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Asrama B</td>
+              <td class="py-4 px-5 text-stone-600">Pengembangan fasilitas kamar, air bersih &amp; ruang latihan</td>
+              <td class="py-4 px-5 font-semibold text-emeraldDeep">Rp100.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20*Asrama%20B*%20sebesar%20*Rp100.000*%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition"
+                >
+                  Donasi via WA
+                </a>
+              </td>
+            </tr>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Beasiswa B</td>
+              <td class="py-4 px-5 text-stone-600">Subsidi makan harian &amp; perlengkapan boxing santri</td>
+              <td class="py-4 px-5 font-semibold text-emeraldDeep">Rp150.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20*Beasiswa%20B*%20sebesar%20*Rp150.000*%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition"
+                >
+                  Donasi via WA
+                </a>
+              </td>
+            </tr>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Asrama &amp; Beasiswa Utama</td>
+              <td class="py-4 px-5 text-stone-600">Dukungan menyeluruh untuk asrama dan pendidikan santri</td>
+              <td class="py-4 px-5 font-semibold text-emeraldDeep">Rp250.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20*Asrama%20%26%20Beasiswa%20Utama*%20sebesar%20*Rp250.000*%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-emeraldMain hover:bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition"
+                >
+                  Donasi via WA
+                </a>
+              </td>
+            </tr>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-4 px-5 font-bold text-stone-900">Donasi Bebas (Mulai Rp50.000)</td>
+              <td class="py-4 px-5 text-stone-600">Nominal sesuai kemampuan untuk asrama atau beasiswa</td>
+              <td class="py-4 px-5 font-semibold text-amber-700">Mulai Rp50.000</td>
+              <td class="py-4 px-5 text-right">
+                <a
+                  href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%2C%20saya%20ingin%20berdonasi%20nominal%20bebas%20(mulai%20Rp50.000)%20untuk%20Ponpes%20Mafatihul%20Khair."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm transition"
+                >
+                  Atur di WA
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kolom Pendaftaran Santri (Dengan NIK & No. KK Peserta Didik) -->
+  <section id="pendaftaran" class="py-16 sm:py-20 bg-sandBg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-10">
+        <div class="space-y-2 mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldMain">Penerimaan Santri Baru</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Formulir Pendaftaran Santri</h2>
+          <p class="text-sm text-stone-600">
+            Lengkapi data peserta didik termasuk <strong>NIK</strong> dan <strong>No. KK</strong>. Saat dikirim, data otomatis disusun dan diarahkan ke WhatsApp <strong>085122728788</strong>.
+          </p>
+        </div>
+
+        <form id="registrationForm" class="space-y-5" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="namaSantri" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                Nama Lengkap Peserta Didik *
+              </label>
+              <input
+                id="namaSantri"
+                type="text"
+                required
+                placeholder="Contoh: Ahmad Fauzan"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="jalurProgram" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                Fokus / Jalur Minat
+              </label>
+              <select
+                id="jalurProgram"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm bg-white"
+              >
+                <option value="Terpadu (Tahfidz, Kitab Kuning & Boxing)">Terpadu (Tahfidz, Kitab Kuning &amp; Boxing)</option>
+                <option value="Hafalan Al-Qur'an">Hafalan Al-Qur'an</option>
+                <option value="Kitab Kuning">Kitab Kuning</option>
+                <option value="Beladiri Boxing">Beladiri Boxing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nikSantri" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                NIK Peserta Didik (16 Digit) *
+              </label>
+              <input
+                id="nikSantri"
+                type="text"
+                inputmode="numeric"
+                maxlength="16"
+                required
+                placeholder="Contoh: 1471011234560001"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="noKkSantri" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                No. KK Peserta Didik (16 Digit) *
+              </label>
+              <input
+                id="noKkSantri"
+                type="text"
+                inputmode="numeric"
+                maxlength="16"
+                required
+                placeholder="Contoh: 1471019876540001"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="namaWali" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                Nama Orang Tua / Wali *
+              </label>
+              <input
+                id="namaWali"
+                type="text"
+                required
+                placeholder="Contoh: Bapak Hendra"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="hpWali" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                No. HP / WA Orang Tua *
+              </label>
+              <input
+                id="hpWali"
+                type="tel"
+                required
+                placeholder="Contoh: 0812xxxxxxxx"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="alamatSantri" class="block text-sm font-semibold text-stone-700 mb-1.5">
+              Alamat Domisili *
+            </label>
+            <textarea
+              id="alamatSantri"
+              rows="3"
+              required
+              placeholder="Alamat lengkap peserta didik"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emeraldMain text-sm"
+            ></textarea>
+          </div>
+
+          <!-- Kotak pesan feedback (tanpa alert) -->
+          <div id="formFeedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white font-bold text-sm sm:text-base transition shadow-sm"
+          >
+            Kirim Pendaftaran ke WhatsApp (085122728788)
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-300 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="text-white font-bold text-lg">Pondok Pesantren Mafatihul Khair</p>
+        <p class="text-sm text-stone-400">15 Santri Aktif • 3 Pengajar • Hafalan Al-Qur'an, Kitab Kuning &amp; Boxing</p>
+      </div>
+      <a
+        href="https://wa.me/6285122728788?text=Assalamu%27alaikum%20Admin%20Ponpes%20Mafatihul%20Khair."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-5 py-2.5 rounded-xl bg-emeraldMain hover:bg-emerald-600 text-white text-sm font-semibold transition"
+      >
+        WA: 085122728788
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle menu navigasi pada perangkat mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tutup menu mobile saat salah satu tautan diklik
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Penanganan pengiriman formulir pendaftaran ke WhatsApp 085122728788
+    const registrationForm = document.getElementById('registrationForm');
+    const formFeedback = document.getElementById('formFeedback');
+    const WA_TARGET = '6285122728788';
+
+    function showFeedback(message, isError = true) {
+      formFeedback.textContent = message;
+      formFeedback.className = isError
+        ? 'rounded-xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+        : 'rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+      formFeedback.classList.remove('hidden');
+    }
+
+    registrationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      try {
+        const namaSantri = document.getElementById('namaSantri').value.trim();
+        const jalurProgram = document.getElementById('jalurProgram').value.trim();
+        const nikSantri = document.getElementById('nikSantri').value.replace(/\D/g, '');
+        const noKkSantri = document.getElementById('noKkSantri').value.replace(/\D/g, '');
+        const namaWali = document.getElementById('namaWali').value.trim();
+        const hpWali = document.getElementById('hpWali').value.trim();
+        const alamatSantri = document.getElementById('alamatSantri').value.trim();
+
+        if (!namaSantri || !namaWali || !hpWali || !alamatSantri) {
+          showFeedback('Mohon lengkapi semua kolom wajib terlebih dahulu.');
+          return;
+        }
+
+        if (nikSantri.length !== 16) {
+          showFeedback('NIK peserta didik harus terdiri dari 16 digit angka.');
+          return;
+        }
+
+        if (noKkSantri.length !== 16) {
+          showFeedback('No. KK peserta didik harus terdiri dari 16 digit angka.');
+          return;
+        }
+
+        const pesan = [
+          "Assalamu'alaikum Admin Ponpes Mafatihul Khair,",
+          'Saya ingin mendaftarkan santri baru dengan data berikut:',
+          `- Nama Santri: ${namaSantri}`,
+          `- NIK Peserta Didik: ${nikSantri}`,
+          `- No. KK Peserta Didik: ${noKkSantri}`,
+          `- Program/Minat: ${jalurProgram}`,
+          `- Nama Wali: ${namaWali}`,
+          `- No. HP/WA Wali: ${hpWali}`,
+          `- Alamat: ${alamatSantri}`,
+        ].join('\n');
+
+        const waUrl = `https://wa.me/${WA_TARGET}?text=${encodeURIComponent(pesan)}`;
+        showFeedback('Data pendaftaran siap. Membuka WhatsApp ke 085122728788...', false);
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        showFeedback('Terjadi kendala saat menyiapkan pesan WhatsApp. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>
